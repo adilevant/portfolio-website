@@ -1,0 +1,7 @@
+# Local tooling – never publish
+.claude/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

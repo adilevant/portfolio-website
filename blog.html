@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspiration Station | Adì Levant</title>
+  <meta name="description" content="Inspiration Station: cultural and artistic works and experiences that left a mark on Adì Levant.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="wave" viewBox="0 125.7 1920 173.8" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFE271" d="M0 125.7h1920v162c-480 0-480-162-960-162s-480 162-960 162z"/></svg>
+  <header class="site-header">
+    <a class="site-title" href="index.html">Adì Levant</a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="blog.html" aria-current="page">Inspiration Station</a>
+    </nav>
+  </header>
+  <div class="side-icons">
+    <a href="mailto:adi.levant@posteo.de" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></a>
+    <a class="li" href="https://www.linkedin.com/in/adi-levant/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+  </div>
+
+  <main>
+    <section class="blog-intro">
+      <div>
+        <h1>Inspiration Station</h1>
+        <p>Inspired by one of my favorite podcasts, <a href="https://www.europeanspodcast.com/" target="_blank" rel="noopener"><em>The Europeans</em></a>, this is my small corner of the internet where I share cultural and artistic works and experiences that left a mark on me and left me wanting more.</p>
+        <p>This is my space to uplift the individuals who contribute to my cultural landscape, the ones who influence my life and thought.</p>
+      </div>
+      <img class="flower" src="images/blog-flower.avif" alt="" aria-hidden="true">
+    </section>
+
+    <div class="filters" role="group" aria-label="Filter posts">
+      <button aria-pressed="true" data-cat="all">All Posts</button>
+      <button aria-pressed="false" data-cat="books">Books</button>
+      <button aria-pressed="false" data-cat="music">Music</button>
+      <button aria-pressed="false" data-cat="essays">Essays</button>
+    </div>
+
+    <!-- Newest first. To add a post: copy a post page in /post/, then add a card here. -->
+    <div id="posts">
+      <a class="post-card" data-cat="essays" href="post/attention-conversations-and-storytelling.html">
+        <img src="images/post-attention.jpg" onerror="this.remove()" alt="" loading="lazy">
+        <div class="body">
+          <div class="meta">30 March 2026 · 4 min read</div>
+          <h2>Attention, Conversations, and Storytelling</h2>
+          <p>In January and February this year I've been living alone for the first time in my life. Having only lived with my family, sharing the house with my parents and three brothers, in five shared apartments in Rome and Berlin, and for the past five years with my husband, I just never got the chance to live alone.</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="music" href="post/nubya-garcia.html">
+        <img src="images/post-nubya.jpg" onerror="this.remove()" alt="" loading="lazy">
+        <div class="body">
+          <div class="meta">3 February 2026 · 2 min read</div>
+          <h2>Nubya Garcia</h2>
+          <p>It's winter, and I'm in Chania working on Etz Hayyim Synagogue's local Training for the Contact Zone training programme. Although it's much better than being in Berlin at this time of year, I'm still affected by the change of seasons.</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="books" href="post/books-from-bordeaux.html">
+        <img src="images/post-bordeaux.jpg" onerror="this.remove()" alt="" loading="lazy">
+        <div class="body">
+          <div class="meta">29 January 2026 · 3 min read</div>
+          <h2>Books from Bordeaux</h2>
+          <p>Last September I attended a friend's wedding in the south of France. It was set in a beautiful villa about two hours from Bordeux. That meant, that on the way back from the wedding I could spend a night in a city I have never been too, but heard quite a lot about.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 adi-levant.com</span>
+    <nav><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.filters button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.dataset.cat;
+        document.querySelectorAll('.filters button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+        document.querySelectorAll('.post-card').forEach(function (card) {
+          card.style.display = (cat === 'all' || card.dataset.cat.split(' ').indexOf(cat) > -1) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
