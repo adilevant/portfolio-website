@@ -51,6 +51,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .site-footer nav { display: flex; gap: 28px; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+.site-footer .footer-name { font: 400 16px "Raleway", sans-serif; }
+@media (max-width: 760px) {
+  .site-footer { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 36px; }
+  .site-footer .footer-name { font-size: 18px; }
+  .site-footer nav { margin-top: 4px; }
+}
 
 /* ---------- Home ---------- */
 .intro { display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; position: relative; }
@@ -59,14 +65,26 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .intro-text .squiggle { position: absolute; left: -10px; top: 10px; width: 50px; height: 230px; }
 .intro h1 { font: 400 22px/1.5 "Poppins", sans-serif; margin-bottom: 1.2em; }
 .intro-photo img { width: 100%; aspect-ratio: 352/461; object-fit: cover; }
-.intro-photo .deco { width: 190px; aspect-ratio: auto; margin: 24px 0 0 auto; background: none; }
+/* abstract shape sits on the photo's lower-right corner (transparent PNG), on desktop and mobile */
+.intro-photo { position: relative; }
+.intro-photo .deco { position: absolute; right: -18px; bottom: -50px; width: 48%; aspect-ratio: auto; margin: 0; background: none; }
 .contact-row { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 60px 0 0; gap: 20px; }
-.contact-row svg { width: 26px; height: 26px; margin: 0 auto 8px; display: block; }
+.contact-row img { width: 48px; height: 48px; margin: 0 auto 10px; display: block; background: none; }
 .contact-row span, .contact-row a { font: 400 19px "Raleway", sans-serif; }
 @media (max-width: 760px) {
-  .intro { grid-template-columns: 1fr; }
-  .intro-text { padding-left: 50px; }
-  .contact-row { grid-template-columns: 1fr; }
+  .intro { grid-template-columns: 1fr; row-gap: 12px; }
+  /* 40px extra on both sides (+16px page gutter) = 56px from each screen edge */
+  .intro-text { padding: 0 40px; }
+  .intro-text .squiggle { left: -14px; width: 40px; }
+  .intro-text p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  /* photo lines up with the text column; the abstract shape sits on its lower corner */
+  .intro-photo { position: relative; margin: 10px 40px 50px; }
+  /* transparent version of the shape (deco-scribble-mobile.png) sits on the photo's lower corner */
+  .intro-photo .deco { position: absolute; right: -12px; bottom: -44px; width: 48%; margin: 0; }
+  .contact-row { gap: 4px; margin-top: 34px; }
+  main { padding-bottom: 24px; }
+  .site-footer { margin-top: 32px; }
+  .contact-row span, .contact-row a { font-size: 14px; white-space: nowrap; }
 }
 
 /* ---------- Resume ---------- */
@@ -82,6 +100,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .timeline { position: relative; margin-top: 50px; font-size: 14px; line-height: 1.6; }
 .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 6px dotted var(--yellow-dark); transform: translateX(-50%); }
 .timeline .row p { margin: 0 0 .25em; text-align: justify; hyphens: auto; }
+.timeline .row.degree p { margin-bottom: .9em; }   /* the degree story reads as real paragraphs */
 .entry { position: relative; padding: 18px 0; }
 .entry-head { width: calc(50% - 24px); margin-bottom: 12px; }
 /* date sits on a yellow line that runs into the timeline, with an arrowhead at the outer end */
@@ -109,6 +128,16 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .row .links .btn-light { background: var(--brown); color: #fff; border: 0; padding: 12px 26px; font-size: 15px; letter-spacing: .1em; margin: 0; }
 .row .links .btn-light { transition: background-color .2s; }
 .row .links .btn-light:hover, .row .links .btn-light:focus-visible { background: var(--yellow); }
+/* desktop: in rows with buttons in both columns, both buttons line up at the bottom */
+@media (min-width: 761px) {
+  /* the first line's built-in line spacing puts the letters ~6px below the picture's top edge;
+     pull the text up so the tops of the letters line up with the picture */
+  .timeline .row > div > p:first-child { margin-top: -6px; }
+  .row.after-buttons { margin-bottom: 58px; }   /* same space under buttons as under "EMC Fellows" */
+  .row.align-links { align-items: stretch; }
+  .row.align-links > * { display: flex; flex-direction: column; }
+  .row.align-links .links { margin-top: auto; padding-top: 18px; }
+}
 .dots { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; width: 110px; margin: 10px 0 0 auto; }
 .dots span { width: 16px; height: 16px; border-radius: 50%; }
 
@@ -119,14 +148,36 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .testimonials .org { font-size: 13px; }
 .testimonials blockquote { margin: 26px 0 0; font-size: 13.5px; }
 
+.mobile-only { display: none; }
+
 @media (max-width: 760px) {
   .resume-intro, .row, .testimonials { grid-template-columns: 1fr; gap: 24px; }
+  main:has(.timeline) { padding-left: 28px; padding-right: 28px; }   /* extra side space on the resume page */
+  .resume-intro { row-gap: 8px; }   /* cubes sit closer to the opening text */
+  .resume-intro p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   .timeline::before { left: 4px; }
-  .entry { padding-left: 24px; }
+  .entry { padding: 0 0 0 24px; margin-bottom: 40px; }   /* same gap after every entry */
+  .entry:last-child { margin-bottom: 0; }
+  .entry > .row:last-of-type { margin-bottom: 0; }
   .entry-head, .entry.right .entry-head { width: auto; margin-left: 0; }
-  .entry-head .date, .entry.right .entry-head .date { margin: 0 0 10px; display: inline-block; padding: 0 12px 2px; }
-  .timeline .row p { text-align: left; }
-  .row.flip > :first-child { order: 0; }
+  /* date line starts at the timeline and always points right */
+  .entry-head .date, .entry.right .entry-head .date { display: inline-block; margin: 0 0 10px -17px; padding: 0 16px 2px 17px; text-align: left; }
+  .entry-head .date::before, .entry.right .entry-head .date::before { left: auto; right: -2px; border-right: 0; border-left: 8px solid var(--yellow); }
+  .timeline .row p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  /* each block reads: text, then picture, then all its buttons (the text column is "unwrapped"
+     so its buttons can move below the picture) */
+  .row { display: flex; flex-direction: column; gap: 0; align-items: stretch; }   /* full width, so buttons centre */
+  .row > div { display: contents; }
+  .row > figure { order: 1; margin-top: 18px; }
+  .row > div > .links { order: 2; }
+  .row .links { margin-top: 14px; }
+  .row .links.pair { gap: 8px; flex-wrap: nowrap; }
+  .row .links.pair .btn-light { padding: 9px 9px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+  .mobile-only { display: inline-block; }
+  .desktop-only, .row .links.desktop-only { display: none; }
+  /* references: closer to the text above and the footer line below */
+  .testimonials { margin-top: 40px; gap: 28px; }
+  main:has(.testimonials) { padding-bottom: 4px; }
 }
 
 /* ---------- Blog ---------- */
@@ -149,7 +200,20 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 @media (max-width: 700px) {
   .blog-intro, .post-card { grid-template-columns: 1fr; }
   .blog-intro p { padding-left: 0; }
-  .blog-intro .flower { display: none; }
+}
+@media (min-width: 761px) {
+  main:has(.blog-intro) { padding: 60px 56px 10px; }   /* desktop: more side space, tighter above the footer */
+  .blog-intro h1 { padding-left: 60px; }               /* title starts where the text starts */
+  .post-card:last-child { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+  main:has(.blog-intro) { padding-left: 28px; padding-right: 28px; }   /* extra side space on the blog */
+  .blog-intro { display: block; }
+  .blog-intro p { padding-left: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  /* flower floats top-right; heading and text flow around it */
+  .blog-intro .flower-float { display: block; float: right; width: 130px; height: auto; margin: 2px 0 6px 14px; background: none; }   /* blog-flower-tilted.webp is already tilted */
+  .post-card:last-child { margin-bottom: 0; }
+  main:has(.blog-intro) { padding-bottom: 8px; }
 }
 
 .post { max-width: 720px; margin: 0 auto; }
@@ -158,9 +222,24 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .post h3 { font: 500 18px "Poppins", sans-serif; }
 .post figure { margin: 30px auto; max-width: 420px; }
 .post .back { display: inline-block; margin-top: 40px; }
+@media (min-width: 761px) {
+  /* desktop posts: same width, side space and footer gap as the Inspiration Station page */
+  main:has(.post) { padding: 60px 56px 10px; }
+  .post { max-width: none; }
+  .post p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+}
+@media (max-width: 760px) {
+  main:has(.post) { padding-left: 28px; padding-right: 28px; }   /* extra side space on blog posts */
+  .post p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+}
 
 /* ---------- Legal ---------- */
 .legal { max-width: 720px; margin: 0 auto; }
 .legal h1 { font-size: 28px; letter-spacing: .05em; }
 .legal h2 { font-size: 19px; margin-top: 1.6em; }
-.todo { background: #fff3c4; padding: 0 4px; }
+.legal .updated { font-size: 13px; opacity: .75; margin-top: 2em; }
+@media (max-width: 760px) {
+  main.legal { padding: 50px 28px 8px; }   /* same side space as the other pages, tighter above the footer */
+  .legal p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .legal .address { text-align: left; }
+}
