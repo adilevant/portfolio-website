@@ -129,6 +129,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 60px 16px 40px; }
 .row .photo figcaption { position: absolute; left: 8px; bottom: 6px; margin: 0; opacity: 1; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.8); }
 .row .photo figcaption a { color: #fff; }
 .row.flip > :first-child { order: 2; }
+.row figure img.logo { width: 60%; max-width: 240px; height: auto; display: block; margin: 0 auto; background: none; }   /* square logo instead of a photo */
 /* link buttons: filled brown, centred under their column (like the original) */
 .row .links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .row .links .btn-light { background: var(--brown); color: #fff; border: 0; padding: 12px 26px; font-size: 15px; letter-spacing: .1em; margin: 0; }
