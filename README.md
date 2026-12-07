@@ -37,6 +37,9 @@ if you do, pull those changes first so the two copies don't conflict.
 - **Replace the CV**: overwrite `files/cv.pdf` with the new PDF (keep the name).
   Visitors download it as `CV-Adi-Levant.pdf`.
 - **Swap a picture**: replace the file in `images/` with one of the same name.
+- **After changing `css/style.css`**: update the date in `style.css?v=…` on every page
+  (all `.html` files, including `post/`), so visitors' browsers fetch the new
+  styling right away instead of using a saved copy for up to 10 minutes.
 - **New blog post**: copy a file in `post/`, change title, date and text, then add a
   matching card at the top of the list in `blog.html` with `data-cat="books"`,
   `"music"` or `"essays"`.
