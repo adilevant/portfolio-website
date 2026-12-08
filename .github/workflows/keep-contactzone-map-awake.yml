@@ -1,0 +1,28 @@
+# Keeps the Supabase project behind https://map.contactzone.eu from being
+# paused. Supabase pauses free projects after ~7 days without activity, so this
+# reads the approved pins twice a week. It only reads data, it never changes it.
+#
+# The key below is the public "anon" key that the map page already ships in
+# main.js, so it is not a secret.
+name: Keep Contact Zone map awake
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4" # Mondays and Thursdays, 06:17 UTC
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read pins from Supabase
+        env:
+          SUPABASE_URL: https://ajokpxagznbqyczrruhq.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFqb2tweGFnem5icXljenJydWhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MDY1MzcsImV4cCI6MjA3NDI4MjUzN30.l89lqejvhjDILilsFzmItC8_6PqyFQ9lRZwTr78YHnA
+        run: |
+          curl --fail --silent --show-error \
+            "$SUPABASE_URL/rest/v1/pins?select=id&status=eq.approved&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+          echo
+          echo "Supabase answered, project is awake."
